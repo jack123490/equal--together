@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Equal Together｜平等同行</title>
+<style>
+:root{--blue:#159bd2;--red:#f04b55;--navy:#263b63;--cream:#fff7eb;--ink:#26334a;--muted:#718096;--line:#e8edf2}
+*{box-sizing:border-box}body{margin:0;background:#f7f9fc;color:var(--ink);font-family:Inter,"PingFang SC","Microsoft YaHei",sans-serif}
+header{background:var(--cream);padding:22px max(5vw,22px) 18px;border-bottom:1px solid #f0e7dc}
+.nav{max-width:1120px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:850;font-size:20px;letter-spacing:-.5px}
+.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--red) 0 48%,var(--blue) 52%);display:grid;place-items:center;color:white;font-weight:900;font-size:22px}
+nav{display:flex;gap:8px;flex-wrap:wrap}nav button,.btn{border:0;border-radius:999px;padding:10px 16px;background:transparent;color:var(--ink);font-weight:700;cursor:pointer}
+nav button.active,nav button:hover{background:white;color:#168fc4;box-shadow:0 4px 14px #1d42600e}
+main{max-width:1120px;margin:30px auto;padding:0 22px}.hero{background:linear-gradient(115deg,#fff0e4,#e9f7ff);border-radius:28px;padding:48px;display:grid;grid-template-columns:1.3fr .7fr;gap:20px;align-items:center;overflow:hidden}
+.eyebrow{color:#168fc4;font-size:12px;font-weight:900;letter-spacing:2px}.hero h1{font-size:clamp(36px,5vw,58px);line-height:1.08;margin:14px 0}.hero h1 span{color:var(--red)}.hero p{font-size:17px;line-height:1.8;color:#5d6b7d;max-width:570px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.primary{background:var(--navy);color:white}.secondary{background:white;color:var(--navy);border:1px solid var(--line)}
+.symbol{height:220px;display:grid;place-items:center;position:relative}.ring{width:150px;height:150px;border:17px solid var(--blue);border-radius:50%;position:absolute;transform:translate(25px,0)}.ring:after{content:"";position:absolute;width:150px;height:150px;border:17px solid var(--red);border-radius:50%;left:-55px;top:-17px}.equal{z-index:2;background:var(--navy);color:white;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font-size:42px;font-weight:300;box-shadow:0 8px 25px #263b6340}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0}.stat,.panel,.card{background:white;border:1px solid var(--line);border-radius:20px;padding:20px}.stat b{font-size:26px;color:var(--navy);display:block}.stat small{color:var(--muted)}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin:34px 0 16px;gap:10px}.section-head h2{margin:0;font-size:25px}.section-head p{margin:5px 0 0;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{padding:22px;transition:.2s}.card:hover{transform:translateY(-3px);box-shadow:0 12px 28px #233c5810}.emoji{font-size:28px}.card h3{margin:13px 0 8px}.card p{color:var(--muted);line-height:1.65;font-size:14px}.tag{display:inline-block;padding:5px 9px;border-radius:99px;background:#edf8fd;color:#168fc4;font-size:11px;font-weight:800}
+.page{display:none}.page.active{display:block}.panel h2{margin-top:0}.field{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;margin:7px 0 14px;background:#fff}.post{border-top:1px solid var(--line);padding:15px 0}.post p{line-height:1.6}.post small{color:var(--muted)}.pill{border:1px solid var(--line);background:white;border-radius:99px;padding:7px 12px;cursor:pointer;margin-right:7px}.pill:hover{border-color:var(--blue);color:var(--blue)}
+.challenge{display:flex;align-items:center;gap:14px;padding:15px 0;border-bottom:1px solid var(--line)}.challenge input{width:19px;height:19px;accent-color:var(--blue)}.challenge.done span{text-decoration:line-through;color:#9aa5b1}
+.event{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:16px 0;border-bottom:1px solid var(--line)}.event p{margin:5px 0;color:var(--muted);font-size:14px}
+footer{text-align:center;padding:35px 20px;color:#8994a3;font-size:13px}
+.notice{background:#fff8e8;border:1px solid #f4e4bf;color:#80612a;padding:12px 14px;border-radius:12px;font-size:13px;line-height:1.6}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:30px 24px}.symbol{height:155px}.ring{transform:scale(.78) translate(25px,0)}.stats{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr}.nav{align-items:flex-start;flex-direction:column}nav{width:100%}nav button{padding:9px 11px}.section-head{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="nav"><div class="brand"><div class="logo">＝</div><div>Equal Together <small style="display:block;font-size:11px;color:#7c8796;font-weight:600;letter-spacing:1px">平等同行 · SDG 5</small></div></div>
+<nav>
+<button class="active" data-page="home">首页</button><button data-page="learn">认识平等</button><button data-page="community">交流社区</button><button data-page="challenge">行动挑战</button><button data-page="events">校园活动</button>
+</nav></div></header>
+<main>
+<section id="home" class="page active">
+<div class="hero"><div><div class="eyebrow">SUSTAINABLE DEVELOPMENT GOAL 05</div><h1>平等同行，<br><span>让每一种声音</span>都被听见。</h1><p>性别不应定义一个人的能力、选择与未来。Equal Together 希望从校园出发，让理解、尊重与平等成为每一天的行动。</p><div class="actions"><button class="btn primary" onclick="showPage('learn')">开始了解 →</button><button class="btn secondary" onclick="showPage('community')">加入交流</button></div></div><div class="symbol"><div class="ring"></div><div class="equal">＝</div></div></div>
+<div class="stats"><div class="stat"><b>SDG 5</b><small>性别平等</small></div><div class="stat"><b id="doneCount">0</b><small>已完成行动挑战</small></div><div class="stat"><b>Everyone</b><small>每个人都可以参与</small></div></div>
+<div class="section-head"><div><h2>从了解，到行动</h2><p>三个简单入口，开启平等同行。</p></div></div>
+<div class="cards">
+<div class="card"><div class="emoji">📖</div><span class="tag">LEARN</span><h3>认识性别平等</h3><p>了解常见的性别刻板印象，学习尊重差异与平等权利。</p><button class="btn secondary" onclick="showPage('learn')">探索知识 →</button></div>
+<div class="card"><div class="emoji">💬</div><span class="tag">SHARE</span><h3>表达真实声音</h3><p>在友善的交流空间分享观点，倾听不同经历。</p><button class="btn secondary" onclick="showPage('community')">进入社区 →</button></div>
+<div class="card"><div class="emoji">🌱</div><span class="tag">ACT</span><h3>让平等发生</h3><p>从日常小事开始，完成行动挑战，让改变逐渐发生。</p><button class="btn secondary" onclick="showPage('challenge')">参加挑战 →</button></div>
+</div></section>
+<section id="learn" class="page">
+<div class="section-head"><div><div class="eyebrow">LEARN TO UNDERSTAND</div><h2>认识性别平等</h2><p>打破刻板印象，从理解与尊重开始。</p></div></div>
+<div class="cards">
+<div class="card"><div class="emoji">⚖️</div><h3>平等权利</h3><p>每个人都应在教育、就业、公共参与和个人发展中享有平等机会，不因性别而受到限制。</p></div>
+<div class="card"><div class="emoji">🧩</div><h3>打破刻板印象</h3><p>“某种工作只适合某个性别”是一种刻板印象。能力与兴趣属于个人，不应被性别标签决定。</p></div>
+<div class="card"><div class="emoji">🤝</div><h3>尊重与支持</h3><p>尊重他人的选择，认真倾听不同声音；遇到不公平对待时，给予支持并寻求可信赖的帮助。</p></div>
+</div>
+<div class="panel" style="margin-top:18px"><h2>想一想：下面的说法正确吗？</h2><p id="quizQuestion">“男生和女生都可以根据兴趣选择自己喜欢的专业。”</p><button class="pill" onclick="answerQuiz(true)">正确</button><button class="pill" onclick="answerQuiz(false)">不正确</button><p id="quizResult" aria-live="polite"></p></div>
+</section>
+<section id="community" class="page">
+<div class="section-head"><div><div class="eyebrow">VOICE & COMMUNITY</div><h2>交流社区</h2><p>友善表达、认真倾听，让不同声音都有位置。</p></div></div>
+<div class="panel"><h2>发布一条想法</h2><p style="color:var(--muted);font-size:14px">可以分享校园观察、平等建议或你想讨论的问题。请勿填写真实姓名、联系方式等个人信息。</p><textarea id="postText" class="field" rows="3" maxlength="300" placeholder="写下你的想法（最多300字）…"></textarea><button class="btn primary" onclick="addPost()">发布内容</button><p id="postMsg" style="color:#168fc4"></p></div>
+<div class="panel" style="margin-top:16px"><h2>大家在讨论</h2><div id="posts"><div class="post"><small>校园观察 · 示例话题</small><p>在小组合作中，我们可以怎样让每个人都有平等表达和承担任务的机会？</p><button class="pill" onclick="like(this)">♡ 赞同 <span>3</span></button></div><div class="post"><small>日常思考 · 示例话题</small><p>你认为校园里有哪些细节可以做得更加包容和友善？</p><button class="pill" onclick="like(this)">♡ 赞同 <span>5</span></button></div></div></div>
+<div class="notice" style="margin-top:15px">社区守则：尊重不同观点，不进行人身攻击，不发布隐私信息。此演示版内容仅保存在当前浏览器，不会上传到公共服务器。</div>
+</section>
+<section id="challenge" class="page">
+<div class="section-head"><div><div class="eyebrow">SMALL ACTION, REAL CHANGE</div><h2>平等行动挑战</h2><p>每天做一件小事，让平等成为习惯。</p></div></div>
+<div class="panel"><h2>本周行动清单</h2><div id="challengeList">
+<label class="challenge"><input type="checkbox" onchange="updateChallenges()"> <span>在讨论中主动倾听每个人的意见。</span></label>
+<label class="challenge"><input type="checkbox" onchange="updateChallenges()"> <span>不以性别判断他人的能力或兴趣。</span></label>
+<label class="challenge"><input type="checkbox" onchange="updateChallenges()"> <span>发现刻板印象时，用尊重的方式提出思考。</span></label>
+<label class="challenge"><input type="checkbox" onchange="updateChallenges()"> <span>与同学分享一条性别平等知识。</span></label>
+<label class="challenge"><input type="checkbox" onchange="updateChallenges()"> <span>提出一项让校园更加平等、友善的建议。</span></label>
+</div><p id="challengeProgress" style="color:#168fc4;font-weight:800">已完成 0 / 5 项</p></div>
+</section>
+<section id="events" class="page">
+<div class="section-head"><div><div class="eyebrow">CAMPUS TOGETHER</div><h2>校园活动</h2><p>从线上关注走向线下参与。</p></div></div>
+<div class="panel">
+<div class="event"><div><b>平等主题分享会</b><p>围绕校园中的性别刻板印象展开交流 · 示例活动</p></div><button class="btn primary" onclick="joinEvent(this)">我要报名</button></div>
+<div class="event"><div><b>友善校园创意征集</b><p>提交让校园更包容的创意与建议 · 示例活动</p></div><button class="btn primary" onclick="joinEvent(this)">我要报名</button></div>
+<div class="event"><div><b>Equal Together 行动周</b><p>完成每日平等行动挑战，记录自己的改变 · 示例活动</p></div><button class="btn primary" onclick="joinEvent(this)">我要报名</button></div>
+<p class="notice">以上活动为课程项目原型中的模拟内容，正式上线前需由组织方确认时间、地点与报名方式。</p>
+</div></section>
+</main>
+<footer>Equal Together · 平等同行<br>以理解消除偏见，以行动推动改变 · SDG 5</footer>
+<script>
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function answerQuiz(v){document.getElementById('quizResult').textContent=v?'回答正确！专业选择应尊重每个人的兴趣与能力。':'再想一想：专业选择不应由性别决定。';}
+function addPost(){let t=document.getElementById('postText'),m=document.getElementById('postMsg');if(!t.value.trim()){m.textContent='请先写下你的想法。';return}let d=document.createElement('div');d.className='post';let s=document.createElement('small');s.textContent='匿名分享 · 刚刚';let p=document.createElement('p');p.textContent=t.value.trim();let b=document.createElement('button');b.className='pill';b.innerHTML='♡ 赞同 <span>0</span>';b.onclick=()=>like(b);d.append(s,p,b);document.getElementById('posts').prepend(d);t.value='';m.textContent='发布成功（仅保存在当前页面）。'}
+function like(b){let s=b.querySelector('span');s.textContent=Number(s.textContent)+1;b.style.color='#159bd2'}
+function updateChallenges(){let boxes=[...document.querySelectorAll('#challengeList input')],n=boxes.filter(x=>x.checked).length;boxes.forEach(x=>x.parentElement.classList.toggle('done',x.checked));document.getElementById('challengeProgress').textContent=`已完成 ${n} / ${boxes.length} 项`;document.getElementById('doneCount').textContent=n}
+function joinEvent(b){b.textContent=b.textContent==='已登记'?'我要报名':'已登记';b.classList.toggle('secondary')}
+</script></body></html>
